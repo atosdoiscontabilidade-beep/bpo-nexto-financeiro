@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPO Financeiro - Gerenciamento Financeiro Inteligente</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 flex h-screen font-inter">
+
+    <!-- Sidebar -->
+    <aside class="bg-gradient-to-b from-gray-900 to-gray-800 text-white w-64 flex flex-col shadow-xl">
+        <div class="p-6 border-b border-gray-700">
+            <h1 class="text-2xl font-bold text-center bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                BPO Financeiro
+            </h1>
+            <p class="text-xs text-gray-400 text-center mt-1">Gestão Financeira Inteligente</p>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#" id="geral-link" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-700 transition-all duration-200 active group" data-target="geral-section">
+                        <i class="fas fa-chart-line mr-3 text-blue-400 group-hover:text-blue-300"></i>
+                        <span class="font-medium">Dashboard Geral</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-700 transition-all duration-200 group" data-target="fluxo-de-caixa-section">
+                        <i class="fas fa-funnel-dollar mr-3 text-green-400 group-hover:text-green-300"></i>
+                        <span class="font-medium">Fluxo de Caixa</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-700 transition-all duration-200 group" data-target="extrato-section">
+                        <i class="fas fa-file-invoice-dollar mr-3 text-yellow-400 group-hover:text-yellow-300"></i>
+                        <span class="font-medium">Extrato Bancário</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-700 transition-all duration-200 group" data-target="contas-a-pagar-section">
+                        <i class="fas fa-arrow-alt-circle-down mr-3 text-red-400 group-hover:text-red-300"></i>
+                        <span class="font-medium">Contas a Pagar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-700 transition-all duration-200 group" data-target="contas-a-receber-section">
+                        <i class="fas fa-arrow-alt-circle-up mr-3 text-emerald-400 group-hover:text-emerald-300"></i>
+                        <span class="font-medium">Contas a Receber</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-gray-700 transition-all duration-200 group" data-target="configuracoes-section">
+                        <i class="fas fa-cogs mr-3 text-purple-400 group-hover:text-purple-300"></i>
+                        <span class="font-medium">Configurações</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="p-4 border-t border-gray-700 text-xs text-gray-400">
+            <div class="flex items-center justify-between mb-2">
+                <span>Usuário:</span>
+                <span id="user-id" class="font-mono">Carregando...</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span>Sistema:</span>
+                <span id="app-id" class="font-mono">BPO-NEXTO</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-hidden">
+        <!-- Header com informações do usuário -->
+        <header class="bg-white border-b border-gray-200 px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-xl font-bold text-gray-800">Sistema BPO Financeiro</h1>
+                    <span class="text-sm text-gray-500">Gestão Financeira Inteligente</span>
+                </div>
+                
+                <!-- Informações do usuário -->
+                <div class="flex items-center space-x-4">
+                    <div id="user-info" class="flex items-center space-x-3">
+                        <!-- Informações do usuário serão inseridas aqui -->
+                    </div>
+                    
+                    <!-- Botão admin (apenas para administradores) -->
+                    <a href="login.html?admin=true" id="admin-btn" class="admin-only hidden flex items-center space-x-2 px-3 py-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg transition-colors text-sm">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin</span>
+                    </a>
+                    
+                    <!-- Botão de logout -->
+                    <button id="logout-btn" class="flex items-center space-x-2 px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors text-sm">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sair</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="h-full overflow-y-auto p-8">
+            
+            <!-- Dashboard Geral -->
+            <section id="geral-section" class="main-content">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Dashboard Geral</h2>
+                    <p class="text-gray-600">Visão geral do fluxo de caixa da empresa</p>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Filtros</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mês</label>
+                            <select id="geral-month-select" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="todos">Todos os Meses</option>
+                                <option value="jan">Janeiro</option>
+                                <option value="fev">Fevereiro</option>
+                                <option value="mar">Março</option>
+                                <option value="abr">Abril</option>
+                                <option value="mai">Maio</option>
+                                <option value="jun">Junho</option>
+                                <option value="jul">Julho</option>
+                                <option value="ago">Agosto</option>
+                                <option value="set">Setembro</option>
+                                <option value="out">Outubro</option>
+                                <option value="nov">Novembro</option>
+                                <option value="dez">Dezembro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ano</label>
+                            <select id="geral-year-select" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2025">2025</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Banco</label>
+                            <select id="geral-bank-select" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="todos">Todos os Bancos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+                            <select id="geral-type-select" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="real">Real</option>
+                                <option value="orcado">Orçado</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cards de Métricas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 mb-8">
+                    <div class="card-metric bg-gradient-to-br from-green-500 to-green-600 text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-green-100 text-sm font-medium">RECEITAS TOTAIS</p>
+                                <div id="receitas-totais" class="text-2xl font-bold">R$ 0,00</div>
+                            </div>
+                            <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                <i class="fas fa-arrow-up text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-green-100 text-xs">
+                            <i class="fas fa-trending-up mr-1"></i>
+                            <span>Entradas</span>
+                        </div>
+                    </div>
+
+                    <div class="card-metric bg-gradient-to-br from-red-500 to-red-600 text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-red-100 text-sm font-medium">DESPESAS TOTAIS</p>
+                                <div id="despesas-totais" class="text-2xl font-bold">R$ 0,00</div>
+                            </div>
+                            <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                <i class="fas fa-arrow-down text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-red-100 text-xs">
+                            <i class="fas fa-trending-down mr-1"></i>
+                            <span>Saídas</span>
+                        </div>
+                    </div>
+
+                    <div class="card-metric bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-blue-100 text-sm font-medium">SALDO LÍQUIDO</p>
+                                <div id="saldo" class="text-2xl font-bold">R$ 0,00</div>
+                            </div>
+                            <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                <i class="fas fa-balance-scale text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-blue-100 text-xs">
+                            <i class="fas fa-calculator mr-1"></i>
+                            <span>Resultado</span>
+                        </div>
+                    </div>
+
+                    <div class="card-metric bg-gradient-to-br from-purple-500 to-purple-600 text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-purple-100 text-sm font-medium">MARGEM BRUTA</p>
+                                <div id="margem-bruta" class="text-2xl font-bold">0%</div>
+                            </div>
+                            <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                <i class="fas fa-chart-pie text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-purple-100 text-xs">
+                            <i class="fas fa-percentage mr-1"></i>
+                            <span>Lucratividade</span>
+                        </div>
+                    </div>
+
+                    <div class="card-metric bg-gradient-to-br from-yellow-500 to-yellow-600 text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-yellow-100 text-sm font-medium">ROI</p>
+                                <div id="roi" class="text-2xl font-bold">0%</div>
+                            </div>
+                            <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                <i class="fas fa-chart-line text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-yellow-100 text-xs">
+                            <i class="fas fa-bullseye mr-1"></i>
+                            <span>Retorno</span>
+                        </div>
+                    </div>
+
+                    <div class="card-metric bg-gradient-to-br from-indigo-500 to-indigo-600 text-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-indigo-100 text-sm font-medium">TICKET MÉDIO</p>
+                                <div id="ticket-medio" class="text-2xl font-bold">R$ 0,00</div>
+                            </div>
+                            <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                <i class="fas fa-ticket-alt text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-indigo-100 text-xs">
+                            <i class="fas fa-receipt mr-1"></i>
+                            <span>Por transação</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gráfico de Fluxo de Caixa -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">Fluxo de Caixa Mensal</h3>
+                    <div class="h-80">
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fluxo de Caixa -->
+            <section id="fluxo-de-caixa-section" class="main-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Fluxo de Caixa</h2>
+                    <p class="text-gray-600">Demonstração resumida do fluxo financeiro</p>
+                </div>
+                
+                <!-- Filtros do Fluxo de Caixa -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Filtros</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ano</label>
+                            <select id="cash-flow-year-select" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2025">2025</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+                            <select id="cash-flow-type-select" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="real">Real</option>
+                                <option value="orcado">Orçado</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabela de Fluxo de Caixa -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Jan</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Fev</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Mar</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Abr</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Mai</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Jun</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Jul</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Ago</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Set</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Out</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Nov</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Dez</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cash-flow-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Conteúdo será preenchido dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Extrato Bancário -->
+            <section id="extrato-section" class="main-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Extrato Bancário</h2>
+                    <p class="text-gray-600">Movimentações bancárias da empresa</p>
+                </div>
+                
+                <!-- Upload de CSV -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Importar Extrato</h3>
+                    <div id="extrato-drop-area" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors cursor-pointer">
+                        <input type="file" id="extrato-file-input" class="hidden" accept=".csv" multiple>
+                        <div class="text-gray-500">
+                            <i class="fas fa-cloud-upload-alt text-4xl mb-4 text-blue-400"></i>
+                            <p class="text-lg font-medium mb-2">Arraste e solte seus arquivos CSV aqui</p>
+                            <p class="text-sm">ou <span class="text-blue-500 underline">clique para selecionar</span></p>
+                            <p class="text-xs text-gray-400 mt-2">
+                                <a href="examples/extrato-exemplo.csv" download class="text-blue-500 hover:underline">
+                                    <i class="fas fa-download mr-1"></i>Baixar exemplo de CSV
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filtros do Extrato -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Filtros</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Período</label>
+                            <input type="date" id="extrato-date-start" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">até</label>
+                            <input type="date" id="extrato-date-end" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+                            <select id="extrato-type-filter" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="todos">Todos</option>
+                                <option value="entrada">Entrada</option>
+                                <option value="saida">Saída</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Banco</label>
+                            <select id="extrato-bank-filter" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="todos">Todos os Bancos</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabela de Extratos -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-800">Movimentações</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descrição</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Banco</th>
+                                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="extrato-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Conteúdo será preenchido dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contas a Pagar -->
+            <section id="contas-a-pagar-section" class="main-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Contas a Pagar</h2>
+                    <p class="text-gray-600">Gestão de obrigações financeiras</p>
+                </div>
+                
+                <!-- Upload de CSV -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Importar Contas</h3>
+                    <div id="pagar-drop-area" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-red-400 transition-colors cursor-pointer">
+                        <input type="file" id="pagar-file-input" class="hidden" accept=".csv" multiple>
+                        <div class="text-gray-500">
+                            <i class="fas fa-cloud-upload-alt text-4xl mb-4 text-red-400"></i>
+                            <p class="text-lg font-medium mb-2">Arraste e solte seus arquivos CSV aqui</p>
+                            <p class="text-sm">ou <span class="text-red-500 underline">clique para selecionar</span></p>
+                            <p class="text-xs text-gray-400 mt-2">
+                                <a href="examples/contas-pagar-exemplo.csv" download class="text-red-500 hover:underline">
+                                    <i class="fas fa-download mr-1"></i>Baixar exemplo de CSV
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Filtros</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                            <select id="pagar-status-filter" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="todos">Todos</option>
+                                <option value="pendente">Pendente</option>
+                                <option value="pago">Pago</option>
+                                <option value="vencido">Vencido</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Fornecedor</label>
+                            <input type="text" id="pagar-supplier-filter" placeholder="Pesquisar por fornecedor" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Vencimento</label>
+                            <input type="date" id="pagar-due-date-filter" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabela de Contas a Pagar -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-gray-800">Contas a Pagar</h3>
+                        <button id="add-pagar-btn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Nova Conta
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Lanç.</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vencimento</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descrição</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fornecedor</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Banco</th>
+                                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pagar-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Conteúdo será preenchido dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contas a Receber -->
+            <section id="contas-a-receber-section" class="main-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Contas a Receber</h2>
+                    <p class="text-gray-600">Gestão de recebimentos</p>
+                </div>
+                
+                <!-- Upload de CSV -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Importar Contas</h3>
+                    <div id="receber-drop-area" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-green-400 transition-colors cursor-pointer">
+                        <input type="file" id="receber-file-input" class="hidden" accept=".csv" multiple>
+                        <div class="text-gray-500">
+                            <i class="fas fa-cloud-upload-alt text-4xl mb-4 text-green-400"></i>
+                            <p class="text-lg font-medium mb-2">Arraste e solte seus arquivos CSV aqui</p>
+                            <p class="text-sm">ou <span class="text-green-500 underline">clique para selecionar</span></p>
+                            <p class="text-xs text-gray-400 mt-2">
+                                <a href="examples/contas-receber-exemplo.csv" download class="text-green-500 hover:underline">
+                                    <i class="fas fa-download mr-1"></i>Baixar exemplo de CSV
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filtros -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Filtros</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                            <select id="receber-status-filter" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <option value="todos">Todos</option>
+                                <option value="pendente">Pendente</option>
+                                <option value="recebido">Recebido</option>
+                                <option value="vencido">Vencido</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Cliente</label>
+                            <input type="text" id="receber-client-filter" placeholder="Pesquisar por cliente" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Vencimento</label>
+                            <input type="date" id="receber-due-date-filter" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabela de Contas a Receber -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-gray-800">Contas a Receber</h3>
+                        <button id="add-receber-btn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Nova Conta
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Lanç.</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vencimento</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descrição</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Banco</th>
+                                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receber-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Conteúdo será preenchido dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações -->
+            <section id="configuracoes-section" class="main-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Configurações</h2>
+                    <p class="text-gray-600">Configuração de categorias e bancos</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Gestão de Categorias -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Categorias</h3>
+                        
+                        <!-- Formulário de Nova Categoria -->
+                        <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-700 mb-3">Nova Categoria</h4>
+                            <div class="grid grid-cols-1 gap-3">
+                                <select id="category-level-1" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    <option value="">Selecione o Tipo</option>
+                                    <option value="receitas">RECEITAS</option>
+                                    <option value="custos">CUSTOS</option>
+                                    <option value="despesas">DESPESAS</option>
+                                </select>
+                                <select id="category-level-2" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" disabled>
+                                    <option value="">Selecione a Subcategoria</option>
+                                </select>
+                                <input type="text" id="category-level-3" placeholder="Nome da categoria específica" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" disabled>
+                                <button id="add-category-btn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>Adicionar Categoria
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Lista de Categorias -->
+                        <div id="categories-list" class="space-y-2 max-h-96 overflow-y-auto">
+                            <!-- Categorias serão listadas aqui -->
+                        </div>
+                    </div>
+                    
+                    <!-- Gestão de Bancos -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Bancos</h3>
+                        
+                        <!-- Formulário de Novo Banco -->
+                        <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-700 mb-3">Novo Banco</h4>
+                            <div class="grid grid-cols-1 gap-3">
+                                <input type="text" id="bank-name" placeholder="Nome do banco" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <input type="text" id="bank-account" placeholder="Número da conta" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <input type="text" id="bank-agency" placeholder="Agência (opcional)" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <button id="add-bank-btn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>Adicionar Banco
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Lista de Bancos -->
+                        <div id="banks-list" class="space-y-2 max-h-96 overflow-y-auto">
+                            <!-- Bancos serão listados aqui -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/modules/cash-flow.js"></script>
+    <script type="module" src="js/modules/bank-statement.js"></script>
+    <script type="module" src="js/modules/accounts-payable.js"></script>
+    <script type="module" src="js/modules/accounts-receivable.js"></script>
+    <script type="module" src="js/modules/settings.js"></script>
+    <script type="module" src="js/modules/charts.js"></script>
+    
+    <!-- Script de autenticação -->
+    <script type="module">
+        import { requireAuth, initAuth, updateUserInterface } from './js/auth.js';
+        
+        // Verificar autenticação ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Verificando autenticação...');
+            
+            // Verificar se usuário está logado
+            if (!requireAuth()) {
+                return; // Será redirecionado para login
+            }
+            
+            // Inicializar sistema de autenticação
+            initAuth();
+            
+            // Atualizar interface com informações do usuário
+            updateUserInterface();
+            
+            console.log('Usuário autenticado, carregando sistema...');
+        });
+    </script>
+    
+    <!-- Script de navegação inline para garantir funcionamento -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado, configurando navegação...');
+            
+            // Configurar navegação
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mainContents = document.querySelectorAll('.main-content');
+            
+            console.log('Links encontrados:', navLinks.length);
+            console.log('Seções encontradas:', mainContents.length);
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const targetId = this.dataset.target;
+                    
+                    console.log('Clicando em:', targetId);
+                    
+                    // Esconder todas as seções
+                    mainContents.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    
+                    // Mostrar seção selecionada
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.remove('hidden');
+                        console.log('Seção mostrada:', targetId);
+                    }
+                    
+                    // Atualizar navegação ativa
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Mostrar seção geral por padrão
+            const geralSection = document.getElementById('geral-section');
+            if (geralSection) {
+                geralSection.classList.remove('hidden');
+                console.log('Seção geral mostrada por padrão');
+            }
+            
+            // Marcar primeiro link como ativo
+            if (navLinks.length > 0) {
+                navLinks[0].classList.add('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
+

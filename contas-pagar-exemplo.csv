@@ -1,0 +1,12 @@
+data_lancamento,vencimento,descricao,fornecedor,valor,banco,status,categoria
+2024-01-05,2024-01-15,Mensalidade SaaS,Software Solutions,150.00,Banco do Brasil,pendente,despesas
+2024-01-10,2024-01-20,Conta de Luz,Energia Elétrica S.A.,200.00,Banco do Brasil,pendente,despesas
+2024-01-12,2024-01-25,Material de Escritório,Papelaria Central,85.50,Caixa Econômica,pendente,despesas
+2024-01-15,2024-02-01,Aluguel do Escritório,Imobiliária ABC,3000.00,Banco do Brasil,pendente,despesas
+2024-01-18,2024-01-30,Internet Empresarial,Telecom XYZ,120.00,Itaú,pendente,despesas
+2024-01-20,2024-02-05,Manutenção Equipamentos,TechService,450.00,Banco do Brasil,pendente,custos
+2024-01-22,2024-02-10,Seguro Empresarial,Seguradora Beta,280.00,Caixa Econômica,pendente,despesas
+2024-01-25,2024-02-15,Compra de Matéria Prima,Fornecedor Alpha,1200.00,Banco do Brasil,pendente,custos
+2024-01-28,2024-02-20,Consultoria Contábil,Contabilidade Pro,350.00,Itaú,pendente,despesas
+2024-01-30,2024-02-25,Licença de Software,DevTools Inc,95.00,Banco do Brasil,pendente,despesas
+

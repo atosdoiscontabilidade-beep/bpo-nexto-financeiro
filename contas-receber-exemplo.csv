@@ -1,0 +1,12 @@
+data_lancamento,vencimento,descricao,cliente,valor,banco,status,categoria
+2024-01-05,2024-01-20,Venda de Produtos - Lote A,Cliente ABC Ltda,5000.00,Banco do Brasil,pendente,receitas
+2024-01-08,2024-01-25,Prestação de Serviços - Janeiro,Empresa XYZ,2500.00,Caixa Econômica,pendente,receitas
+2024-01-10,2024-02-01,Consultoria Empresarial,StartUp Beta,1800.00,Itaú,pendente,receitas
+2024-01-12,2024-01-30,Venda de Software,TechCorp,3200.00,Banco do Brasil,pendente,receitas
+2024-01-15,2024-02-05,Manutenção Sistemas,Cliente DEF,950.00,Banco do Brasil,pendente,receitas
+2024-01-18,2024-02-10,Treinamento Equipe,Empresa GHI,1200.00,Caixa Econômica,pendente,receitas
+2024-01-20,2024-02-15,Licenciamento Produto,Cliente JKL,4500.00,Itaú,pendente,receitas
+2024-01-22,2024-02-20,Suporte Técnico - Mensal,Empresa MNO,750.00,Banco do Brasil,pendente,receitas
+2024-01-25,2024-02-25,Desenvolvimento Custom,StartUp PQR,6800.00,Caixa Econômica,pendente,receitas
+2024-01-28,2024-03-01,Auditoria de Sistemas,Cliente STU,2200.00,Banco do Brasil,pendente,receitas
+

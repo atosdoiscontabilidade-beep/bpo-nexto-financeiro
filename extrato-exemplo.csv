@@ -1,0 +1,12 @@
+data,descricao,valor,saldo,banco
+2024-01-01,Saldo Inicial,0.00,10000.00,Banco do Brasil
+2024-01-02,Depósito - Venda de Produtos,5000.00,15000.00,Banco do Brasil
+2024-01-03,TED - Pagamento Fornecedor,-2500.00,12500.00,Banco do Brasil
+2024-01-05,PIX Recebido - Cliente ABC,3200.00,15700.00,Banco do Brasil
+2024-01-08,Débito Automático - Energia Elétrica,-450.00,15250.00,Banco do Brasil
+2024-01-10,Transferência Recebida,1800.00,17050.00,Banco do Brasil
+2024-01-12,Pagamento Cartão - Combustível,-180.00,16870.00,Banco do Brasil
+2024-01-15,Depósito - Prestação de Serviços,2700.00,19570.00,Banco do Brasil
+2024-01-18,Saque ATM,-500.00,19070.00,Banco do Brasil
+2024-01-20,Débito - Aluguel,-3000.00,16070.00,Banco do Brasil
+
